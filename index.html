@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookMarker</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/fontawesome-free-7.1.0-web/css/all.min.css">
+    <link rel="stylesheet" href="./css/css/bootstrap.min.css">
+</head>
+
+
+<body>
+ <div class="container d-flex flex-column justify-content-center align-items-center">
+    <h1 class="text-center fw-bold my-5">BookMarker</h1>
+
+    <div class="bookmark-section w-100 p-3 py-4 flex-column d-flex justify-content-center align-items-center">
+        <h2 class="my-3">
+            <i class="fa-solid fa-bookmark"></i>
+            book your favorite sites
+            <i class="fa-solid fa-bookmark"></i>
+        </h2>
+        <div class="site-name my-3 w-100 d-flex flex-column justify-content-center">
+           <div class="items d-flex mb-1">
+             <i class="fa-solid fa-book-bookmark"></i>
+            <label for="inputItem" class="fw-bold ms-2">Site name</label>
+           </div>
+            <input oninput="validationInfo(bookmarkInputs.regexName, this)" type="text" id="inputName" placeholder="Bookmark name" class="form-control">
+            <div id="siteNameError" class="validation-error">Please enter a valid name. Site name must be at least 3 characters.</div>
+        </div>
+
+        <div class="site-url my-3 w-100 d-flex flex-column justify-content-center">
+           <div class="items d-flex mb-1">
+             <i class="fa-solid fa-link"></i>
+             <label for="inputItem" class="fw-bold ms-2">Site URL</label>
+           </div>
+            <input oninput="validationInfo(bookmarkInputs.regexURL, this)" type="text" id="inputURL" placeholder="Website URL" class="form-control">
+            <div id="siteURLError" class="validation-error">Please enter a valid Website URL. The minimum required format is the site name and its extension</div>
+        </div>
+
+        <button class="btn btn-danger px-5" onclick="addBookmark()">Submit</button>
+
+    </div>
+
+    <table class="table text-center my-4">
+        <thead>
+            <tr>
+                <th>Index</th>
+                <th>Website name</th>
+                <th>Visit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+ </div>
+    
+
+
+
+
+    <script src="./java/js/bootstrap.bundle.min.js"></script>
+    <script src="./java/main.js"></script>
+</body>
+</html>
